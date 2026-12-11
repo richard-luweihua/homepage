@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKY MIRROR (HK) LIMITED - 天境科技</title>
+<style>
+  :root{
+    --bg:#fbfbfb; --surface:#ffffff; --text:#111111; --muted:#666666;
+    --border:#e8e8e8; --accent:#1a3a5c; --dot:#e8590c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* Nav */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(251,251,251,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-size:19px;font-weight:700;letter-spacing:.14em}
+  .logo .dot{color:var(--dot)}
+  .lang-toggle{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang-toggle button{
+    border:0;background:transparent;padding:6px 16px;font-size:13px;cursor:pointer;color:var(--muted);
+    font-family:inherit;transition:all .2s;
+  }
+  .lang-toggle button.active{background:var(--text);color:#fff}
+
+  /* Hero */
+  .hero{padding:110px 0 90px;text-align:left}
+  .eyebrow{font-size:13px;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:28px}
+  .hero h1{font-size:clamp(34px,6vw,58px);font-weight:700;line-height:1.25;letter-spacing:.01em;max-width:820px}
+  .hero-sub{margin-top:26px;font-size:18px;color:var(--muted)}
+  .hero-meta{margin-top:10px;font-size:14px;color:var(--muted)}
+  .hero-meta .sep{margin:0 10px;color:var(--border)}
+
+  /* Sections */
+  section{padding:72px 0;border-top:1px solid var(--border)}
+  .sec-label{font-size:12px;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  .sec-title{font-size:clamp(26px,4vw,36px);font-weight:700;margin-bottom:22px}
+  .lead{font-size:17px;color:#333;max-width:820px}
+
+  /* Team */
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:40px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 24px}
+  .card .role{font-size:16px;font-weight:700;margin-bottom:12px}
+  .card .role::before{content:"";display:block;width:26px;height:2px;background:var(--dot);margin-bottom:16px}
+  .card p{font-size:14.5px;color:var(--muted)}
+
+  /* Business lines */
+  .line{display:grid;grid-template-columns:110px 1fr;gap:28px;padding:44px 0;border-top:1px solid var(--border)}
+  .line:first-of-type{border-top:0;padding-top:8px}
+  .line .num{font-size:40px;font-weight:700;color:var(--accent);line-height:1.1}
+  .line .tag{font-size:12px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  .line h3{font-size:24px;font-weight:700;margin-bottom:12px}
+  .line p{color:#333;max-width:720px}
+  .line .note{margin-top:14px;font-size:13px;color:var(--muted)}
+  .points{margin-top:20px;display:grid;gap:10px;max-width:720px}
+  .points li{list-style:none;font-size:15px;color:#333;padding-left:22px;position:relative}
+  .points li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--dot)}
+  .points b{color:var(--text)}
+  @media(max-width:640px){.line{grid-template-columns:1fr;gap:10px}.line .num{font-size:30px}}
+
+  /* Capability / research grids */
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
+  .icon{width:34px;height:34px;color:var(--accent);margin-bottom:18px}
+  .icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .card h4{font-size:17px;font-weight:700;margin-bottom:8px}
+
+  /* Vision */
+  .vision{text-align:center;padding:96px 0}
+  .vision blockquote{font-size:clamp(22px,3.6vw,32px);font-weight:700;line-height:1.55;max-width:760px;margin:0 auto}
+  .vision .keys{margin-top:34px;font-size:14px;color:var(--muted);letter-spacing:.12em}
+  .vision .keys span{margin:0 14px}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
+  .contact-grid .label{font-size:12px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  .contact-grid p{font-size:15px;color:#333;word-break:break-word}
+  .contact-grid a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)}
+  .contact-grid a:hover{border-color:var(--dot)}
+
+  footer{border-top:1px solid var(--border);padding:34px 0;color:var(--muted);font-size:13px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">SKY MIRROR<span class="dot">.</span></div>
+    <div class="lang-toggle">
+      <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <p class="eyebrow">Est. Hong Kong · AI-Driven · Global</p>
+  <h1 data-zh="以 AI 驱动，重构边界，链接全球无界未来" data-en="AI-Driven. Boundary-Free. Globally Connected.">以 AI 驱动，重构边界，链接全球无界未来</h1>
+  <p class="hero-sub" data-zh="天境（香港）有限公司" data-en="SKY MIRROR (HK) LIMITED">天境（香港）有限公司</p>
+  <p class="hero-meta">
+    <span data-zh="总部：香港尖沙咀" data-en="Headquarters: Tsim Sha Tsui, Hong Kong">总部：香港尖沙咀</span><span class="sep">|</span><span data-zh="研发：浙大 × 港科大" data-en="R&D: Zhejiang University × HKUST">研发：浙大 × 港科大</span>
+  </p>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">About Us</p>
+    <h2 class="sec-title" data-zh="关于我们" data-en="About Us">关于我们</h2>
+    <p class="lead" data-zh="SKY MIRROR（天境科技）总部位于香港，是一家以 AI 为核心驱动力的科技公司，业务横跨数智教育、家庭安家服务与跨境出海。我们与浙江大学、香港科技大学保持学术与产学研合作，把算法、数据与一线服务经验结合，为教育机构、来港家庭与出海企业构建可落地的智能产品与服务。" data-en="SKY MIRROR (HK) LIMITED is a Hong Kong-based, AI-driven technology company working across digital education, family settlement services, and cross-border expansion. In academic and industry collaboration with Zhejiang University and HKUST, we combine algorithms, data, and frontline service experience to build practical intelligent products and services for education institutions, families relocating to Hong Kong, and companies expanding overseas.">SKY MIRROR（天境科技）总部位于香港，是一家以 AI 为核心驱动力的科技公司，业务横跨数智教育、家庭安家服务与跨境出海。我们与浙江大学、香港科技大学保持学术与产学研合作，把算法、数据与一线服务经验结合，为教育机构、来港家庭与出海企业构建可落地的智能产品与服务。</p>
+
+    <div class="team-grid">
+      <div class="card">
+        <div class="role" data-zh="创始人" data-en="Founder">创始人</div>
+        <p data-zh="战略、市场与融资。浙江大学竺可桢学院毕业，曾任华为、阿里巴巴高级经理，长期深耕教育科技与跨境业务。" data-en="Strategy, markets and fundraising. A graduate of Zhejiang University's Chu Kochen Honors College and a former senior manager at Huawei and Alibaba, with deep experience across education technology and cross-border business.">战略、市场与融资。浙江大学竺可桢学院毕业，曾任华为、阿里巴巴高级经理，长期深耕教育科技与跨境业务。</p>
+      </div>
+      <div class="card">
+        <div class="role" data-zh="联合创始人（产品与技术）" data-en="Co-founder, Product & Technology">联合创始人（产品与技术）</div>
+        <p data-zh="浙江大学毕业、国家奖学金得主，二十年工程与咨询经验；负责公司 AI Agent 开发与全栈产品落地。" data-en="A Zhejiang University graduate and National Scholarship recipient with twenty years in engineering and consulting; leads the company's AI agent development and full-stack product delivery.">浙江大学毕业、国家奖学金得主，二十年工程与咨询经验；负责公司 AI Agent 开发与全栈产品落地。</p>
+      </div>
+      <div class="card">
+        <div class="role" data-zh="联合创始人（销售与运营）" data-en="Co-founder, Sales & Operations">联合创始人（销售与运营）</div>
+        <p data-zh="香港珠海学院国学文学硕士，曾任职香港多家教育机构担任择校顾问，实地探访香港学校逾百所。" data-en="Holds a master's degree in Chinese studies from Chu Hai College of Higher Education, Hong Kong; formerly a school-placement advisor at several Hong Kong education institutions, with on-the-ground visits to over a hundred Hong Kong schools.">香港珠海学院国学文学硕士，曾任职香港多家教育机构担任择校顾问，实地探访香港学校逾百所。</p>
+      </div>
+      <div class="card">
+        <div class="role" data-zh="海外业务拓展" data-en="Overseas Expansion">海外业务拓展</div>
+        <p data-zh="多年消费品跨境贸易经验，负责公司消费品业务线与海外市场拓展。" data-en="Years of experience in cross-border consumer-goods trade; leads the company's consumer-goods line and overseas market expansion.">多年消费品跨境贸易经验，负责公司消费品业务线与海外市场拓展。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">Business Lines</p>
+    <h2 class="sec-title" data-zh="业务板块" data-en="Business Lines">业务板块</h2>
+
+    <div class="line">
+      <div class="num">01</div>
+      <div>
+        <p class="tag">EdTech · AI Education Platform</p>
+        <h3 data-zh="数智教育生态" data-en="Digital Education Ecosystem">数智教育生态</h3>
+        <p data-zh="智能手写笔 + 数智平台 + 精品课程，实现教·学·评·研全息数智化闭环。赋能区域教育部门，驱动教育新基建。" data-en="Smart pen + digital platform + curated courses: a full digital loop across teaching, learning, assessment, and research, empowering regional education authorities and driving new education infrastructure.">智能手写笔 + 数智平台 + 精品课程，实现教·学·评·研全息数智化闭环。赋能区域教育部门，驱动教育新基建。</p>
+        <p class="note" data-zh="自主知识产权" data-en="Proprietary IP">自主知识产权</p>
+      </div>
+    </div>
+
+    <div class="line">
+      <div class="num">02</div>
+      <div>
+        <p class="tag">AlphaPath · AI-Powered Family Settlement Platform</p>
+        <h3 data-zh="AI 家庭安家平台" data-en="AI-Powered Family Settlement Platform">AI 家庭安家平台</h3>
+        <p data-zh="AlphaPath 是公司自研的 AI 家庭安家平台，面向来港发展的家庭，把身份规划、续签时间线与子女择校整合为一套智能系统，AI 工具与真人顾问结合，陪伴家庭走完安家全程。" data-en="AlphaPath is our AI-powered family settlement platform for families building their future in Hong Kong. It brings identity planning, renewal timelines, and school selection into one intelligent system, combining AI tools with human advisors to accompany each family through the whole settlement journey.">AlphaPath 是公司自研的 AI 家庭安家平台，面向来港发展的家庭，把身份规划、续签时间线与子女择校整合为一套智能系统，AI 工具与真人顾问结合，陪伴家庭走完安家全程。</p>
+        <ul class="points">
+          <li><b data-zh="家庭全景图" data-en="Family panorama">家庭全景图</b><span data-zh="：84 个月关键节点一图呈现，全家进度一目了然。" data-en=": 84 months of key milestones in a single view.">：84 个月关键节点一图呈现，全家进度一目了然。</span></li>
+          <li><b data-zh="风险监控" data-en="Risk monitoring">风险监控</b><span data-zh="：规则引擎持续跟踪时间线，关键节点提前预警。" data-en=": a rules engine tracks the timeline and flags key milestones early.">：规则引擎持续跟踪时间线，关键节点提前预警。</span></li>
+          <li><b data-zh="学校匹配" data-en="School matching">学校匹配</b><span data-zh="：智能匹配学校，真人顾问跟进咨询。" data-en=": intelligent school matching backed by human advisors.">：智能匹配学校，真人顾问跟进咨询。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="line">
+      <div class="num">03</div>
+      <div>
+        <p class="tag">Crossborder · Cross-border Ecosystem</p>
+        <h3 data-zh="无界出海战略" data-en="Cross-border Ecosystem">无界出海战略</h3>
+        <p data-zh="科技·教育·大消费品企业出海，覆盖家族财富传承·身份规划·跨境资本运作，以香港为跳板构建全球商业闭环。" data-en="Cross-border expansion for technology, education, and consumer-goods companies — spanning family wealth succession, identity planning, and cross-border capital operations, with Hong Kong as the springboard to a global business loop.">科技·教育·大消费品企业出海，覆盖家族财富传承·身份规划·跨境资本运作，以香港为跳板构建全球商业闭环。</p>
+        <p class="note" data-zh="一站式跨境服务" data-en="One-stop cross-border services">一站式跨境服务</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">Capabilities</p>
+    <h2 class="sec-title" data-zh="核心能力" data-en="Capabilities">核心能力</h2>
+    <div class="grid4">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h4 data-zh="教育科技" data-en="Education Technology">教育科技</h4>
+        <p data-zh="创新的数智化教育平台，实现全方位教学升级。" data-en="An innovative digital education platform upgrading teaching end to end.">创新的数智化教育平台，实现全方位教学升级。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></div>
+        <h4 data-zh="家庭安家" data-en="Family Settlement">家庭安家</h4>
+        <p data-zh="AI 平台与真人顾问结合，陪伴来港家庭安家与升学。" data-en="AI platform plus human advisors, accompanying relocating families through settlement and schooling.">AI 平台与真人顾问结合，陪伴来港家庭安家与升学。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></div>
+        <h4 data-zh="出海赋能" data-en="Global Expansion">出海赋能</h4>
+        <p data-zh="完整的跨境商业生态，助力企业全球拓展。" data-en="A complete cross-border business ecosystem supporting global expansion.">完整的跨境商业生态，助力企业全球拓展。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h4 data-zh="AI 驱动" data-en="AI-Driven">AI 驱动</h4>
+        <p data-zh="自主算法与数据决策，让科技成为竞争力。" data-en="Proprietary algorithms and data-driven decisions that turn technology into competitiveness.">自主算法与数据决策，让科技成为竞争力。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">Research & Innovation</p>
+    <h2 class="sec-title" data-zh="学术与研发" data-en="Research & Innovation">学术与研发</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></div>
+        <h4 data-zh="学术合作" data-en="Academic Collaboration">学术合作</h4>
+        <p data-zh="浙江大学 × 香港科技大学，汇聚国内顶尖与国际一流的研究力量。" data-en="Zhejiang University × HKUST, bringing together leading research strength from China and around the world.">浙江大学 × 香港科技大学，汇聚国内顶尖与国际一流的研究力量。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></div>
+        <h4 data-zh="产学研" data-en="Industry-Academia Integration">产学研</h4>
+        <p data-zh="一体化创新系统，从理论研究到实践应用的完整生态。" data-en="An integrated innovation system, from theory to real-world application.">一体化创新系统，从理论研究到实践应用的完整生态。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg></div>
+        <h4 data-zh="AI 算法" data-en="AI Algorithms">AI 算法</h4>
+        <p data-zh="自主核心算法，独立研发的数据演算与智能决策系统。" data-en="Proprietary core algorithms: independently developed data computation and intelligent decision systems.">自主核心算法，独立研发的数据演算与智能决策系统。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vision">
+  <div class="wrap">
+    <p class="sec-label">Our Vision</p>
+    <blockquote data-zh="成为全球领先的数智化驱动与跨境生态构建者，以科技之境，预见无限可能。" data-en="To become a global leader in digital-intelligence-driven, cross-border ecosystem building — seeing boundless possibilities through the lens of technology.">成为全球领先的数智化驱动与跨境生态构建者，以科技之境，预见无限可能。</blockquote>
+    <p class="keys">
+      <span data-zh="数智化驱动" data-en="Digital Intelligence">数智化驱动</span>·<span data-zh="跨境生态" data-en="Cross-border Ecosystem">跨境生态</span>·<span data-zh="预见未来" data-en="Foreseeing the Future">预见未来</span>
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">Contact</p>
+    <h2 class="sec-title" data-zh="联系我们" data-en="Contact">联系我们</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="label" data-zh="地址" data-en="Address">地址</p>
+        <p>Suite 1003, 10/F, Tower 1, Silvercord, 30 Canton Road, Tsim Sha Tsui, KLN, Hong Kong</p>
+      </div>
+      <div>
+        <p class="label" data-zh="电话" data-en="Phone">电话</p>
+        <p><a href="tel:+85290636465">+852 9063 6465</a></p>
+      </div>
+      <div>
+        <p class="label" data-zh="邮箱" data-en="Email">邮箱</p>
+        <p><a href="mailto:contact@skymirror.tech">contact@skymirror.tech</a></p>
+      </div>
+      <div>
+        <p class="label" data-zh="网站" data-en="Website">网站</p>
+        <p><a href="https://www.skymirror.tech">www.skymirror.tech</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© SKY MIRROR (HK) LIMITED</span>
+    <span data-zh="天境科技 · 香港" data-en="SKY MIRROR · Hong Kong">天境科技 · 香港</span>
+  </div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.querySelectorAll('[data-zh]').forEach(function(el){
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+}
+</script>
+</body>
+</html>
